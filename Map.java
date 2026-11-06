@@ -1,8 +1,10 @@
 public class Map {
+    //Instance Variables
     int size;
     int[][] map;
     char[][] userMap;
 
+    // Setters
     public void setSize(int s) {
         size = s;
         map = new int[s][s];
@@ -31,6 +33,7 @@ public class Map {
         userMap[longi][lati] = value;
     }
 
+    // Getters
     public int getSize() {
         return size;
     }
