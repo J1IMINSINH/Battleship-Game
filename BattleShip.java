@@ -13,19 +13,22 @@ public class BattleShip {
         size++; //cuz the array count starts at 0, not 1;
 
         /**This is for the relative size entered by the user. */
-        int[][] grid = new int[size][size];
-        char[][] map = new char[size][size];
+        // int[][] grid = new int[size][size];
+        // char[][] map = new char[size][size];
+
+        Map map = new Map();
+        map.setSize(size);
 
         //For detailing purpose on the map.
         char[] alpha = {'0','A','B','C','D','E','F','G','H','I','J'};
         char[] beta = {'0','a','b','c','d','e','f','g','h','i','j'};
 
         /**We are first initilizing all the arrays to 0 to havea better grid output */
-        for (int i = 0; i < size; i++) {
-            for (int j = 0; j < size; j++) {
-                map[i][j] = '0';
-            }
-        }
+        // for (int i = 0; i < size; i++) {
+        //     for (int j = 0; j < size; j++) {
+        //         map[i][j] = '0';
+        //     }
+        // }
 
         /** Ask user how many ships they want to add */
         System.out.print("How many Ships do you want to add ? ");
@@ -37,28 +40,30 @@ public class BattleShip {
             int latitude = (int) (Math.random() * (size-1)) + 1; //multiplied with size to have a variable length related to the grid size
 
             /**If the location already has a ship it will subtract the count by 1 so we don't have 2 ships at 1 place. */
-            if(grid[longitude][latitude] == 1){
+            if(map.getMap(longitude,latitude) == 1){
                 i--;
             }else{
-                grid[longitude][latitude] = 1;
+                map.setMapCoOr(longitude,latitude);
             }
         }
 
         /**To make the grid more detailed */
         for(int j = 0; j < size; j++){
-            grid[0][j] = j;
-            grid[j][0] = j;
-            map[0][j] = alpha[j];
-            map[j][0] = beta[j];
+            map.setMapCoOr(0,j,j);
+            map.setMapCoOr(j,0,j);
+            map.setUserMap(0,j,alpha[j]);
+            map.setUserMap(j,0,beta[j]);
         }
 
         /**To print the Map on the console for better visualizations. */
-        for (int i = 0; i < size; i++) {
-            for (int j = 0; j < size; j++) {
-                System.out.print("  " + map[i][j] + "  ");
-            }
-            System.out.println();
-        }
+        // for (int i = 0; i < size; i++) {
+        //     for (int j = 0; j < size; j++) {
+        //         System.out.print("  " + map.getUserMap(i,j) + "  ");
+        //     }
+        //     System.out.println();
+        // }
+
+        map.getUserMap();
 
         /**Lets give user some insights about how many ships are remaining and how many shoots thay have. */
         int chances = num * 2;
@@ -88,22 +93,25 @@ public class BattleShip {
             }
 
             /**Adding details to the map according to the hit and miss */
-            if(grid[atkCoOr1][atkCoOr2] == 1){
-                map[atkCoOr1][atkCoOr2] = 'X';
+            if(map.getMap(atkCoOr1,atkCoOr2) == 1){
+                map.setUserMap(atkCoOr1,atkCoOr2,'X');
                 System.out.println("Hit!Hit!Hit!");
                 num--;
             }else{
                 System.out.println("Miss!Miss!Miss!");
-                map[atkCoOr1][atkCoOr2] = 'O';
+                map.setUserMap(atkCoOr1,atkCoOr2,'O');
             }
 
-            /**Updated map with the hit and miss details */
-            for (int k = 0; k < size; k++) {
-            for (int j = 0; j < size; j++) {
-                System.out.print("  " + map[k][j] + "  ");
-            }
-            System.out.println();
-        }
+        //     /**Updated map with the hit and miss details */
+        //     for (int k = 0; k < size; k++) {
+        //     for (int j = 0; j < size; j++) {
+        //         System.out.print("  " + map[k][j] + "  ");
+        //     }
+
+        //     System.out.println();
+        // }
+
+        map.getUserMap();
 
             /** Display the stats */
             System.out.println("No. of chance Remaining: " + (remainingChance -= 1));
