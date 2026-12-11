@@ -6,6 +6,10 @@
  * The new Features that are added are that the user gets the ability to create a custom map for themselves and then play the map they created 
  * in the game.
  * There are still a lot of features that are need to be added.
+ * 
+ * Features added :-
+ * - The number system implemented as the real game like 1A, 2B and so on.
+ * - make sure the code runs untill the user wants it to end.
  */
 import java.io.File;
 import java.io.FileWriter;
@@ -57,29 +61,36 @@ public class App {
                     System.out.print("Enter the Grid Size(max - 10): ");
                     int size = scan.nextInt();
 
+                    // cuz Arrays starts at 0.
+                    size++;
+
                     // Creating the map with a 2D array.
-                    char[][] map = new char[size][size];
+                    String[][] map = new String[size][size];
 
                     // Initialising the array.
                     for (int i = 0; i < size; i++) {
                         for (int j = 0; j < size; j++) {
-                            map[i][j] = '.';
+                            map[i][j] = ".";
                         }
                     }
 
                     // For board details
-                    char[] alpha = { '0', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J' };
-                    char[] beta = { '0', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j' };
+                    String[] alpha = { "0", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J" };
 
                     for (int i = 0; i < size; i++) {
                         map[0][i] = alpha[i];
-                        map[i][0] = beta[i];
+                        String gridDet = String.valueOf(i);
+                        map[i][0] = gridDet;
                     }
 
                     // Printing a demo Map.
                     for (int i = 0; i < size; i++) {
                         for (int j = 0; j < size; j++) {
-                            System.out.print(map[i][j] + " ");
+                            if(i < 10){
+                                System.out.print(" " + map[i][j]);
+                            } else {
+                                System.out.print(map[i][j] + " ");
+                            }
                         }
                         System.out.println();
                     }
@@ -98,39 +109,52 @@ public class App {
 
                         // Breaking the input to get the row and column of the ship.
                         char firstCoOr = input.charAt(0);
+                        String first = String.valueOf(firstCoOr);
+                        Integer firstNum = Integer.valueOf(first);
                         char secondCoOr = input.charAt(1);
+                        String second = String.valueOf(secondCoOr);
                         int coOr1 = 0;
                         int coOr2 = 0;
 
                         // Finding the correct row and column by checking the outer row and column.
                         for (int j = 0; j < size; j++) {
-                            if (firstCoOr == beta[j]) {
+                            if (firstNum == j) {
                                 coOr1 = j;
+                                break;
                             }
-
-                            if (secondCoOr == alpha[j]) {
+                        }
+                        for(int j = 0; j < size; j++) {
+                            if (second.equals(alpha[j])) {
                                 coOr2 = j;
+                                break;
                             }
                         }
 
                         // Setting the ship at the entered row and column.
-                        map[coOr1][coOr2] = 'S';
+                        map[coOr1][coOr2] = "S";
 
                         // Printing the Map again to let them know the updated Map after the ship has
                         // been placed.
                         for (int j = 0; j < size; j++) {
                             for (int k = 0; k < size; k++) {
-                                System.out.print(map[j][k] + " ");
+                                if (i < 10) {
+                                    System.out.print(" " + map[j][k]);
+                                } else {
+                                    System.out.print(map[j][k] + " ");
+                                }
                             }
                             System.out.println();
                         }
                     }
 
                     // Printing the final map to let 'em know how it will look in the end.
-                    System.out.println("---------------------Final Map--------------------");
-                    for (int j = 0; j < size; j++) {
-                        for (int k = 0; k < size; k++) {
-                            System.out.print(map[j][k] + " ");
+                    for (int i = 0; i < size; i++) {
+                        for (int j = 0; j < size; j++) {
+                            if(i < 10){
+                                System.out.print(" " + map[i][j]);
+                            } else {
+                                System.out.print(map[i][j] + " ");
+                            }
                         }
                         System.out.println();
                     }
@@ -168,11 +192,10 @@ public class App {
 
                     // This is for the relative size entered by the user.
                     int[][] grid = new int[size][size];
-                    char[][] map = new char[size][size];
+                    String[][] map = new String[size][size];
 
                     // For detailing purpose on the map.
-                    char[] alpha = { '0', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J' };
-                    char[] beta = { '0', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j' };
+                    String[] alpha = { "0", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J" };
 
                     // Ask user how many ships they want to add
                     System.out.print("How many Ships do you want to add ? ");
@@ -198,22 +221,36 @@ public class App {
                             grid[longitude][latitude] = 1;
                         }
                     }
+                    
 
+                    // Initialising the array.
+                    for (int i = 0; i < size; i++) {
+                        for (int j = 0; j < size; j++) {
+                            map[i][j] = ".";
+                        }
+                    }
+                    
                     // To make the grid more detailed
                     for (int j = 0; j < size; j++) {
                         grid[0][j] = j;
                         grid[j][0] = j;
                         map[0][j] = alpha[j];
-                        map[j][0] = beta[j];
+                        String gridDet = String.valueOf(j);
+                        map[j][0] = gridDet;
                     }
 
                     // To print the Map on the console for better visualizations.
                     for (int i = 0; i < size; i++) {
                         for (int j = 0; j < size; j++) {
-                            System.out.print("  " + map[i][j] + "  ");
+                            if(i < 10){
+                                System.out.print(" " + map[i][j]);
+                            } else {
+                                System.out.print(map[i][j] + " ");
+                            }
                         }
                         System.out.println();
                     }
+
                     // Lets give user some insights about how many ships are remaining and how many
                     // shoots they have.
                     int chances = num * 2;
@@ -231,32 +268,59 @@ public class App {
                         // We take one single input and determine the location of the hit.
                         System.out.print("Enter the CoOrdinates to Hit(aA,bB..): ");
                         String input = scan.nextLine();
-                        char firstStrike = input.charAt(0);
-                        char secondStrike = input.charAt(1);
+
+                        // Creating the variables to store the CoOrdinates
+                        int firstStrike;
+                        String secondStrike;
+
+                        // If its a 2 digit or 3 digit input.
+                        if(input.length() < 2){
+                            char firstS = input.charAt(0);
+                            String first = String.valueOf(firstS);
+                            firstStrike = Integer.parseInt(first);
+                            char secondS = input.charAt(1);
+                            secondStrike = String.valueOf(secondS);
+                        } else {
+                            char firstS = input.charAt(0);
+                            char firstS2 = input.charAt(1);
+                            String first = String.valueOf(firstS) + String.valueOf(firstS2);
+                            firstStrike = Integer.parseInt(first);
+                            char secondS = input.charAt(2);
+                            secondStrike = String.valueOf(secondS);
+                        }
                         int atkCoOr1 = 0, atkCoOr2 = 0;
+
                         for (int run = 1; run < size; run++) {
-                            if (firstStrike == beta[run]) {
+                            if (firstStrike == run) {
                                 atkCoOr1 = run;
+                                break;
                             }
-                            if (secondStrike == alpha[run]) {
+                        }
+                        for (int run = 0; run < size; run++){
+                            if (secondStrike.equals(alpha[run])) {
                                 atkCoOr2 = run;
+                                break;
                             }
                         }
 
                         // Adding details to the map according to the hit and miss
                         if (grid[atkCoOr1][atkCoOr2] == 1) {
-                            map[atkCoOr1][atkCoOr2] = 'X';
+                            map[atkCoOr1][atkCoOr2] = "X";
                             System.out.println("Hit!Hit!Hit!");
                             num--;
                         } else {
                             System.out.println("Miss!Miss!Miss!");
-                            map[atkCoOr1][atkCoOr2] = 'O';
+                            map[atkCoOr1][atkCoOr2] = "O";
                         }
 
                         // Updated map with the hit and miss details
                         for (int k = 0; k < size; k++) {
                             for (int j = 0; j < size; j++) {
-                                System.out.print("  " + map[k][j] + "  ");
+                                if(k < 10){
+                                System.out.print(" " + map[k][j]);
+                            } else {
+                                System.out.print(map[k][j] + " ");
+                            }
                             }
                             System.out.println();
                         }
